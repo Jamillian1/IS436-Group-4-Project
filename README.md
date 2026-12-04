@@ -25,5 +25,9 @@
 - Support Tickets, when the bot is unable to fix the problem, a ticket is saved to tickets.json and it can be checked by typing the status
 - Live IT agent, a Human IT agent will take over the chat and their replies are timestamped
 - Password check, the chatbot will halt the employee from inputting their password into the chat  
-- Bonus: Timestamps  
+- Bonus: Timestamps
+
+## Limiations
+
+## Improvements
 
