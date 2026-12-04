@@ -10,23 +10,27 @@ STATUSES = ('Open', 'In Progress', 'Resolved', 'Closed')
 
 
 def load_tickets():
-  #Reads the saved tickets, or return an empty directory if no tickets
-  if not TICKET_FILE.exists():
-    return {}
-    with TICKET_FILE.open('r', encoding='utf-8) as file:
-                          tickets = json.load(file)
+    # Reads the saved tickets or returns an empty dictionary.
+    if not TICKET_FILE.exists():
+        return {}
+
+    with TICKET_FILE.open('r', encoding='utf-8') as file:
+        tickets = json.load(file)
+
     if not isinstance(tickets, dict):
-      raise ValueError('The ticket file must contain a dictionary.')
-      for ticket_id, ticket in ticket.items():
+        raise ValueError('The ticket file must contain a dictionary.')
+
+    for ticket_id, ticket in tickets.items():
         if (not isinstance(ticket, dict) or ticket.get('id') != ticket_id
-            or not all (isinstance(ticket.get(field), str)
-                        for field in ('description, 'timestamp', 'status'))):
-                                      raise ValueError(f'Invalid ticket record: {ticket_id}')
-                                      return tickets
+                or not all(isinstance(ticket.get(field), str)
+                           for field in ('description', 'timestamp', 'status'))):
+            raise ValueError(f'Invalid ticket record: {ticket_id}')
+
+    return tickets
 
 
-  def save_tickets(tickets):
-     # Write to a temporary file first to prevent accidental deletion of database
+def save_tickets(tickets):
+    # Write to a temporary file first to protect the database.
     temp_path = None
     try:
         with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8',
@@ -37,7 +41,6 @@ def load_tickets():
     finally:
         if temp_path is not None and temp_path.exists():
             temp_path.unlink()
-
 
 def initialize_database():
     if not TICKET_FILE.exists():
