@@ -87,8 +87,8 @@ def main_questions():
     # when faq_search returns None, this response is triggered
     frequent_questions = "It is beyond my scope to answer that. Instead, I can help you with these questions:\n"
     # accessing inner dictonary
-    for info in FAQ_ARTICLE.values():
-        frequent_questions = frequent_questions + "- " + info["question"] + "\n"
+    for y in FAQ_ARTICLE.values():
+        frequent_questions = frequent_questions + "- " + y["question"] + "\n"
     frequent_questions = frequent_questions + "Or type 'Help Ticket' to contact the helpdesk."
     
     return frequent_questions
