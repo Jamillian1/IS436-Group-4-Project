@@ -1,8 +1,4 @@
 # FAQ.py --> FAQ Database for IT Helpdesk Chatbot
-# diagrams to base off:
-#   ERD: FAQ_Article entity, article_id, category, question, answer
-#   DFD: FAQ Database, the "FAQ Search" and "FAQ Answer" data flows
-
 # this is dictionary containing many dictonaries
 # each has a key word which is the cateogory and the inner dictionary contains the data
 FAQ_ARTICLE = {
