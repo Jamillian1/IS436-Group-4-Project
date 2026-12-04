@@ -10,7 +10,7 @@ STATUSES = ('Open', 'In Progress', 'Resolved', 'Closed')
 
 
 def load_tickets():
-  #Reads the saved tickets, or return an empty directory if they don't exist
+  #Reads the saved tickets, or return an empty directory if no tickets
   if not TICKET_FILE.exists():
     return {}
     with TICKET_FILE.open('r', encoding='utf-8) as file:
@@ -26,7 +26,7 @@ def load_tickets():
 
 
   def save_tickets(tickets):
-     # Write to a temporary file first so a failed write does not erase the database.
+     # Write to a temporary file first to prevent accidental deletion of database
     temp_path = None
     try:
         with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8',
@@ -47,13 +47,13 @@ def initialize_database():
 
 
 def create_ticket(description):
-    # Keep the same ticket ID and fields as the helpdesk server.
+    # Keep ticket IDs and fields the same as the helpdesk server
     description = description.strip()
     if not description:
         raise ValueError('The ticket description cannot be empty.')
     tickets = load_tickets()
     expected_ids = {f'T{number}' for number in range(1001, 1001 + len(tickets))}
-    # The server uses the number of records to generate its next ID.
+    # The server creates its next id here
     if set(tickets) != expected_ids:
         raise ValueError('Ticket IDs are not sequential. Check the database before adding tickets.')
     ticket_id = 'T' + str(1001 + len(tickets))
@@ -68,7 +68,7 @@ def create_ticket(description):
 
 
 def get_ticket(ticket_id):
-    # Accept lowercase ticket IDs as well as uppercase IDs.
+    # Accept lowercase and upercase ticket IDs
     return load_tickets().get(ticket_id.strip().upper())
 
 
