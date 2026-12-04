@@ -51,7 +51,7 @@ FAQ_ARTICLE = {
     "vpn": {
         "article_id": 5,
         "keywords": ["vpn"],
-        "question": "I am unable connect to the VPN, what do I do?",
+        "question": "I am unable to connect to the VPN, what do I do?",
         "answer": (
             "For VPN problems:\n"
             "1. check your internet connection first\n"
